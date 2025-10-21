@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAYMENT BY SPIDEY</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            border-bottom: 1px solid #333;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        .payment-section {
+            background: rgba(30, 30, 30, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .payment-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: #4dabf7;
+        }
+
+        .payment-method {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .payment-card {
+            background: rgba(40, 40, 40, 0.9);
+            border-radius: 10px;
+            padding: 20px;
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+            border: 1px solid #444;
+            transition: all 0.3s ease;
+        }
+
+        .payment-card:hover {
+            background: rgba(50, 50, 50, 0.9);
+            border-color: #4dabf7;
+        }
+
+        .payment-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #4dabf7;
+        }
+
+        .payment-name {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .payment-detail {
+            font-size: 1.1rem;
+            color: #ccc;
+            margin-bottom: 15px;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            background: #4dabf7;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background: #339af0;
+        }
+
+        .qris-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .qris-placeholder {
+            width: 250px;
+            height: 250px;
+            background: #222;
+            border: 2px dashed #444;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #777;
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .qris-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .qris-info {
+            text-align: center;
+            color: #aaa;
+            font-size: 0.9rem;
+            max-width: 300px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #333;
+            width: 100%;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4dabf7;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transform: translateX(150%);
+            transition: transform 0.4s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .dana-card {
+            background: linear-gradient(135deg, #4dabf7 0%, #339af0 100%);
+            color: white;
+        }
+
+        .dana-card .payment-icon {
+            color: white;
+        }
+
+        .bank-card {
+            background: linear-gradient(135deg, #51cf66 0%, #40c057 100%);
+            color: white;
+        }
+
+        .bank-card .payment-icon {
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            .payment-method {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .payment-card {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">RESZZ CELL</div>
+            <div class="tagline">Satu QRIS Untuk Semua Pembayaran</div>
+        </header>
+
+        <div class="payment-section">
+            <h2 class="section-title">
+                <i>💳</i> Metode Pembayaran
+            </h2>
+            
+            <div class="payment-method">
+                <div class="payment-card dana-card">
+                    <div class="payment-icon">💙</div>
+                    <div class="payment-name">DANA</div>
+                    <div class="payment-detail">082325812425</div>
+                    <div class="payment-detail" style="font-size: 0.9rem; margin-top: -10px;">A/N: RESZZ CELL</div>
+                    <button class="copy-btn" onclick="copyToClipboard('082325812425', 'Nomor DANA')" style="background: rgba(255,255,255,0.2); border: 1px solid white;">Salin Nomor</button>
+                </div>
+                
+                <div class="payment-card bank-card">
+                    <div class="payment-icon">🏦</div>
+                    <div class="payment-name">Transfer Bank</div>
+                    <div class="payment-detail">N/A: MXXX</div>
+                    <div class="payment-detail" style="font-size: 0.9rem; margin-top: -10px;">A/N: RESZZ CELL</div>
+                    <button class="copy-btn" onclick="copyToClipboard('MXXX', 'Rekening Bank')" style="background: rgba(255,255,255,0.2); border: 1px solid white;">Salin Nama</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="payment-section">
+            <h2 class="section-title">
+                <i>🔲</i> QRIS Payment
+            </h2>
+            
+            <div class="qris-container">
+                <div class="qris-placeholder">
+                    <i>📷</i>
+                    <div>QRIS Code</div>
+                    <div style="margin-top: 10px; font-size: 0.8rem;">Gunakan aplikasi pembayaran untuk scan QR</div>
+                </div>
+                <div class="qris-info">
+                    <strong>RESZZ CELL</strong><br>
+                    NMID: ID1025380735007<br>
+                    A01 - SATU QRIS UNTUK SEMUA
+                </div>
+                <button class="copy-btn" onclick="copyToClipboard('ID1025380735007', 'NMID QRIS')">Salin NMID</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2023 RESZZ CELL - Pembayaran Nasional</p>
+        <p>Cek aplikasi penyelenggara di: www.aspi-qris.id</p>
+    </footer>
+
+    <div class="notification" id="notification">Teks berhasil disalin!</div>
+
+    <script>
+        function copyToClipboard(text, type) {
+            navigator.clipboard.writeText(text).then(() => {
+                showNotification(`${type} berhasil disalin!`);
+            }).catch(err => {
+                console.error('Gagal menyalin: ', err);
+                showNotification('Gagal menyalin teks');
+            });
+        }
+
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
